@@ -1,7 +1,11 @@
 {
   "name": "@mwaeckerlin/very-base",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "scripts": {
-    "build": "docker compose build"
+    "build": "docker compose build",
+    "test": "npm run test:docs && npm run test:config",
+    "test:docs": "bash tests/docs-contract.sh",
+    "test:config": "npm run build && bash tests/config-contract.sh mwaeckerlin/very-base",
+    "deploy": "docker compose push"
   }
 }
