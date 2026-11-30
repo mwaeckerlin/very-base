@@ -67,6 +67,13 @@ else
     _env_is RUN_USER somebody
     _env_is BUILD_USER coder
     _env_is PKG_INSTALL "apk add --no-cache --clean-protected -u"
+    _env_is PKG_REMOVE "apk del --no-cache --purge"
+    _env_is PKG_SEARCH "apk search --no-cache"
+    if PACKAGE_OUT=$(docker run --rm --pull=never "${IMAGE}" sh -c '$PKG_INSTALL jq && jq --version && $PKG_REMOVE jq && ! sh -c "command -v jq"' 2>&1); then
+        _pass "package_install_and_remove"
+    else
+        _fail "package_install_and_remove" "\$PKG_INSTALL or \$PKG_REMOVE does not install and remove a package: $(tail -n 5 <<< "${PACKAGE_OUT}")"
+    fi
     _env_is LANG en_US.UTF-8
 
     CHILD="${IMAGE%%:*}-config-contract-child"
