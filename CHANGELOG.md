@@ -1,3 +1,6 @@
+- 2026-12-01 **1.0.5**
+    - Documentation distinguishes the inherited build tools from nexe and the Node.js executable added by nodejs-build
+
 - 2026-12-01 **1.0.4**
     - Documentation explains the build-only role, inherited variables and production runtime alternatives in separate usage and development sections
 

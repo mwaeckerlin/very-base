@@ -14,7 +14,7 @@ This is a **build-only image**. It runs as `root` and contains a shell and `apk`
 
 See [mwaeckerlin/nginx](https://github.com/mwaeckerlin/nginx) for a service built with this pattern.
 
-For Node.js applications, [mwaeckerlin/nodejs-build](https://github.com/mwaeckerlin/nodejs-build) adds the build tools and compiler; [mwaeckerlin/nodejs](https://github.com/mwaeckerlin/nodejs) provides the production runtime.
+For Node.js applications, [mwaeckerlin/nodejs-build](https://github.com/mwaeckerlin/nodejs-build) inherits the compilers and build tools from [mwaeckerlin/build](https://github.com/mwaeckerlin/build) and adds `nexe` with a Node.js executable built from source. [mwaeckerlin/nodejs](https://github.com/mwaeckerlin/nodejs) provides the production runtime.
 
 ### Variables
 
