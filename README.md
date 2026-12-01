@@ -1,22 +1,22 @@
-# Minimum Alpine Docker Image with Definitions and Non Root User
+# Alpine build base
 
-Minimal docker base image built on alpine. Use this image as base in your build stages, then add an additional stage for production, where you inherit from [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch) and where you copy only the required files and dependencies.
+**Build on Alpine and prepare files for an unprivileged runtime.**
+
+`mwaeckerlin/very-base` supplies Alpine, its package manager and the users and environment variables of the mwaeckerlin image family. Use it in build stages, then copy the application and its required libraries into a final stage on [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch).
 
 For builds that need Ubuntu, for example the GNU C library or packages only Ubuntu provides, use its Ubuntu counterpart [mwaeckerlin/ubuntu-very-base](https://github.com/mwaeckerlin/ubuntu-very-base): the same role, the same users and the same variables, with `apt` instead of `apk`.
 
-Image size: ca. 7.05MB (depends on `alpine`, so it may vary from build to build)
+An earlier build was recorded at approximately 7.05MB. Image size varies with the Alpine release and build.
 
-## Build-Only Image
+## Image authors
 
-This image is **build-only** — use it exclusively in build stages of a multi-stage Dockerfile and **never in production**. It contains a shell and a package manager and it runs as `root` so that build stages can install packages; that is exactly what a hardened runtime image must not do. The final stage of a production image always inherits from [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch) (directly or via a runtime base like [mwaeckerlin/nodejs](https://github.com/mwaeckerlin/nodejs)).
+This is a **build-only image**. It runs as `root` and contains a shell and `apk`, so a build stage can install packages. Production images use a runtime base such as [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch) or [mwaeckerlin/nodejs](https://github.com/mwaeckerlin/nodejs) for their final stage.
 
-See [mwaeckerlin/nginx](https://github.com/mwaeckerlin/nginx) as an example on how to build a service using this image.
+See [mwaeckerlin/nginx](https://github.com/mwaeckerlin/nginx) for a service built with this pattern.
 
-Use [mwaeckerlin/nodejs-build](https://github.com/mwaeckerlin/nodejs-build) as build image for Node.JS applications.
+For Node.js applications, [mwaeckerlin/nodejs-build](https://github.com/mwaeckerlin/nodejs-build) adds the build tools and compiler; [mwaeckerlin/nodejs](https://github.com/mwaeckerlin/nodejs) provides the production runtime.
 
-Use [mwaeckerlin/nodejs](https://github.com/mwaeckerlin/nodejs) as production ready run time base image for your Node.JS applications.
-
-## Variables
+### Variables
 
 The image carries the users and variables of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch), so a build stage prepares files for the unprivileged runtime user:
 

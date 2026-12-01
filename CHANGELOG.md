@@ -1,4 +1,5 @@
-# Changelog
+- 2026-12-01 **1.0.4**
+    - Documentation explains the build-only role, inherited variables and production runtime alternatives in separate usage and development sections
 
 - 2026-11-30 **1.0.3**
     - ARCHITECTURE.md describes how the build image is assembled, used and published, with its diagrams

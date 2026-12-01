@@ -1,17 +1,17 @@
 # Architecture
 
-| | |
+| Entry | Value |
 | --- | --- |
 | **Recipient** | Developers of images built in the mwaeckerlin family |
-| **Date** | 2026-10-30 |
-| **Basis** | The repository at version 1.0.3 and the published image |
+| **Date** | 2026-12-01 |
+| **Basis** | The Dockerfile, package scripts and publication workflow |
 | **Purpose** | How the Alpine build image is assembled, used and published |
 
 ## 1. Introduction and Goals
 
 ### 1.1 Requirements Overview
 
-mwaeckerlin/very-base is the image of the build stages of the family. A build stage starts from it, installs packages with `$PKG_INSTALL`, prepares files and hands them to the runtime user with `$ALLOW_USER`; the final stage of the image starts from `mwaeckerlin/scratch` and copies only what it needs. Every feature is listed in [FEATURES.md](FEATURES.md).
+`mwaeckerlin/very-base` supplies Alpine and package commands for build stages. A derived build installs packages with `$PKG_INSTALL` and sets file ownership for the runtime user with `$ALLOW_USER`. Its final stage starts from `mwaeckerlin/scratch` and copies only the application and its required libraries. [FEATURES.md](FEATURES.md) lists the supported behaviour.
 
 ### 1.2 Quality Goals
 
