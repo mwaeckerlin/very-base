@@ -31,4 +31,4 @@ The image carries the users and variables of [mwaeckerlin/scratch](https://githu
 
 The image is built and published for amd64 and arm64 by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch), on every push and when Alpine changes, under the tags `latest`, `YYYYMMDD`, the version and the version with the date.
 
-`npm run build` builds the image, `npm test` runs the docs contract and the config contract. All features are listed in [FEATURES.md](FEATURES.md), all tests in [TESTS.md](TESTS.md), the changes in [CHANGELOG.md](CHANGELOG.md), the architecture in [ARCHITECTURE.md](ARCHITECTURE.md); `npm run build:doc` renders its diagrams with PlantUML.
+`npm run build` builds the image, `npm test` runs the docs contract, the pipeline contract and the config contract. `npm test` does not build the image itself; it tests the image of the last `npm run build`. All features are listed in [FEATURES.md](FEATURES.md), all tests in [TESTS.md](TESTS.md), the changes in [CHANGELOG.md](CHANGELOG.md), the architecture in [ARCHITECTURE.md](ARCHITECTURE.md); `npm run build:doc` renders its diagrams with PlantUML.

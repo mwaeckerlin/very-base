@@ -1,3 +1,6 @@
+- 2026-12-01 **1.0.8**
+    - `npm test` tests the image of the build and no longer builds it once more; the second build resolved the parent images again, and when one had been published in between, the pipeline built the whole image a second time
+
 - 2026-12-01 **1.0.7**
     - A push never cancels a run that a person started by hand
 
